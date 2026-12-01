@@ -13,7 +13,7 @@
   "author": "JSM",
   "license": "UNLICENSED",
   "devDependencies": {
-    "@recharts/devtools": "^0.0.19",
+    "@recharts/devtools": "^0.0.20",
     "@svgr/webpack": "^8.1.0",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.2.16",
@@ -55,14 +55,14 @@
     "classnames": "^2.5.1",
     "date-fns": "^4.4.0",
     "framer-motion": "^14.6.0",
-    "i18next": "^26.3.1",
+    "i18next": "^26.7.2",
     "i18next-browser-languagedetector": "^8.2.1",
     "react": "19.3.1",
     "react-aria-components": "^1.18.0",
     "react-countup": "^6.5.3",
     "react-dom": "19.3.1",
     "react-hook-form": "^7.77.0",
-    "react-i18next": "^17.0.8",
+    "react-i18next": "^17.1.13",
     "react-joyride": "^3.1.0",
     "react-redux": "^9.3.0",
     "react-router-dom": "^7.16.0",
@@ -73,7 +73,7 @@
     "zod": "^4.6.7"
   },
   "overrides": {
-    "minimatch": "^10.2.5",
+    "minimatch": "^11.0.10",
     "serialize-javascript": "^7.1.4",
     "uuid": "^14.0.0",
     "phin": "^3.7.1"
