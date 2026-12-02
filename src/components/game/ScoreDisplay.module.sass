@@ -1,16 +1,15 @@
 @use '../../styles/variables' 
+@use '../../styles/mixins'
 
 .score
+  @include mixins.navbarCenter
   text-align: center
-  margin: 0
   display: flex
   align-items: center
   justify-content: center
   color: var(--color-primary)
   font-weight: 400
   font-variant-numeric: tabular-nums
-  @media screen and (min-width: variables.$medium)
-    margin: auto
 
 .label
   display: flex

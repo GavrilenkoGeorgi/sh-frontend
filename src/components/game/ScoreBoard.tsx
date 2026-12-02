@@ -1,4 +1,4 @@
-import React, { type FC } from 'react'
+import { type FC } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useTranslation } from 'react-i18next'
 
@@ -7,6 +7,7 @@ import { saveScore } from '../../store/slices/shSlice'
 import * as styles from './ScoreBoard.module.sass'
 import { SaveScorePayload } from '../../types'
 import { getCombinationLabel } from '../../utils/combinationLabels'
+import { CountUpScore } from '../../features/multiplayer/components/CountUpScore'
 
 const ScoreBoard: FC = () => {
   const { game } = useSelector((state: RootState) => state.sh)
@@ -47,7 +48,9 @@ const ScoreBoard: FC = () => {
               }}
               className={styles.preliminaryResult}
             >
-              {game.results[key as keyof typeof game.results]}
+              <CountUpScore
+                value={game.results[key as keyof typeof game.results]}
+              />
             </div>
           )}
         </div>
