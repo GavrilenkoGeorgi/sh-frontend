@@ -11,6 +11,7 @@ import {
 } from '../../types'
 import { Dice } from './Dice'
 import * as styles from './TrainingBoard.module.sass'
+import { CountUpScore } from '../../features/multiplayer/components/CountUpScore'
 
 const TrainingBoard: FC = () => {
   const { game } = useSelector((state: RootState) => state.sh)
@@ -49,7 +50,7 @@ const TrainingBoard: FC = () => {
                   [styles.hidden]: !hasScore
                 })}
               >
-                {hasScore ? score : '\u00A0'}
+                {hasScore ? <CountUpScore value={score} /> : '\u00A0'}
               </span>
               <Dice kind={key} />
             </div>

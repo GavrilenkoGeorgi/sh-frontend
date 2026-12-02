@@ -97,7 +97,8 @@ $staggerStep: calc(var(--duration-slow) / 12)
   display: grid
   grid-template-columns: repeat(6, minmax(0, 1fr))
   align-items: center
-  gap: $spaceSm
+  row-gap: $spaceSm
+  column-gap: $spaceMd
   width: 100%
   opacity: 1
   transition: opacity var(--duration-slow) ease
@@ -137,7 +138,7 @@ $staggerStep: calc(var(--duration-slow) / 12)
 
 .pill
   line-height: $pillHeight
-  font-size: .9rem
+  font-size: 1rem
   color: var(--color-primary)
   white-space: nowrap
   opacity: 1
@@ -185,7 +186,9 @@ $staggerStep: calc(var(--duration-slow) / 12)
   grid-template-columns: 3fr minmax(max-content, 4fr) 3fr
   width: 100%
   align-items: center
-  gap: .75rem
+  row-gap: .8rem
+  column-gap: 0
+  margin-top: .5rem
 
 // snap to opaque on open so the rows' own stagger is the only fade; closing still fades via the base transition
 .scoreSection[data-expanded] .sectionPanel
@@ -212,7 +215,7 @@ $staggerStep: calc(var(--duration-slow) / 12)
   text-align: center
   text-transform: capitalize
   color: var(--color-primary)
-  font-weight: 550
+  font-weight: 650
   white-space: nowrap
   svg
     color: var(--color-primary)
@@ -227,10 +230,10 @@ $staggerStep: calc(var(--duration-slow) / 12)
   border-radius: .3rem
   span
     display: inline-block
-    min-width: 2ch
+    min-width: 3ch
     text-align: center
-  svg
-    padding: .2rem
+  // svg
+    // padding: .2rem
 
   &:nth-child(3)
     span
@@ -273,7 +276,7 @@ $staggerStep: calc(var(--duration-slow) / 12)
   font-size: variables.$middleFontSize
   color: var(--color-primary)
   font-variant-numeric: tabular-nums
-  padding: 0 .3rem
+  padding: .05rem .4rem
   border-radius: .2rem
   background-color: var(--color-primary-light)
   color: var(--color-primary)

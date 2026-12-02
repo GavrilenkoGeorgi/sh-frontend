@@ -5,6 +5,7 @@ import { SchoolCombinations } from '../../../types'
 import * as styles from './MultiplayerGameBoard.module.sass'
 import { Dice } from '../../../components/game/Dice'
 import { TurnLoader } from '../../../components/layout/TurnLoader'
+import { CountUpScore } from './CountUpScore'
 
 // keep the narrow type so scoreCard[category] is number | null, no casts needed
 const schoolCategories: SchoolCombinations[] = Object.values(SchoolCombinations)
@@ -41,7 +42,7 @@ const ParticipantScoreRow: FC<ParticipantScoreRowProps> = ({
       {isAccent && !opponent && <TurnLoader />}
     </span>
     <span className={cs(styles.totalScore, { [styles.accent]: isAccent })}>
-      {participant.state.totalScore}
+      <CountUpScore value={participant.state.totalScore} />
     </span>
   </div>
 )
@@ -58,6 +59,7 @@ interface ScoreValueProps {
   score: number | null
   preview?: number
   isLatest?: boolean
+  countUpSaved?: boolean
 }
 
 // usedCategories is in save order, so its last entry is the most recently saved score
@@ -71,25 +73,29 @@ export const getLatestCategory = (
 const ScoreValue: FC<ScoreValueProps> = ({
   score,
   preview,
-  isLatest = false
+  isLatest = false,
+  countUpSaved = false
 }) => {
   if (score !== null) {
-    return (
-      <span
-        key="filled"
-        className={cs(styles.filledScore, styles.receivedScore, {
-          [styles.latestScore]: isLatest
-        })}
-      >
+    const className = cs(styles.filledScore, styles.receivedScore, {
+      [styles.latestScore]: isLatest
+    })
+    // only the freshly received score counts up, older ones stay static when the card remounts
+    return countUpSaved && isLatest ? (
+      <CountUpScore key="filled-count" value={score} className={className} />
+    ) : (
+      <span key="filled" className={className}>
         {score}
       </span>
     )
   }
   if (preview !== undefined) {
     return (
-      <span key="preview" className={styles.previewScore}>
-        {preview}
-      </span>
+      <CountUpScore
+        key="preview"
+        value={preview}
+        className={styles.previewScore}
+      />
     )
   }
   return (
@@ -102,7 +108,8 @@ const ScoreValue: FC<ScoreValueProps> = ({
 // score cells for one participant, aligned with the dice column below/above them
 const renderScoreCells = (
   participant: ScoreCardParticipant,
-  previewScores: Partial<Record<ScoreCategory, number>> = {}
+  previewScores: Partial<Record<ScoreCategory, number>> = {},
+  countUpSaved = false
 ) => {
   const latestCategory = getLatestCategory(participant.state)
 
@@ -112,6 +119,7 @@ const renderScoreCells = (
         score={participant.state.scoreCard[category]}
         preview={previewScores[category]}
         isLatest={category === latestCategory}
+        countUpSaved={countUpSaved}
       />
     </div>
   ))
@@ -148,7 +156,7 @@ const TrainingDice: FC<TrainingDiceProps> = ({
         </div>
       )
     })}
-    {renderScoreCells(opponent)}
+    {renderScoreCells(opponent, {}, true)}
   </div>
 )
 

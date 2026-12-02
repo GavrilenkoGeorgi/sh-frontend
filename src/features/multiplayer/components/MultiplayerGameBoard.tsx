@@ -134,7 +134,7 @@ const MultiplayerGameBoard: FC<MultiplayerGameBoardProps> = ({
   return (
     <section className={styles.gameBoard}>
       <MultiplayerScoreCard
-        player={{ state: myState, name: 'You' }}
+        player={{ state: myState, name: `${currentUser?.name ?? 'You'}` }}
         opponent={{ state: opponentState, name: opponentToRender.username }}
         turnControls={{
           isMyTurn,
