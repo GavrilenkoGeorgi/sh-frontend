@@ -89,6 +89,8 @@
       "scoreMsg": "Deine Punktzahl ist ",
       "gameOver": "Spiel vorbei",
       "gameOverMsg": "Viel Glück beim nächsten Mal!",
+      "navigateAway": "Spiel verlassen?",
+      "navigateAwayMsg": "Möchtest du die Seite wirklich verlassen? Der gesamte Fortschritt kann verloren gehen",
       "newVersion": "Eine neue Version ist verfügbar."
     },
     "settings": {
