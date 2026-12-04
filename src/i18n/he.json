@@ -89,6 +89,8 @@
       "scoreMsg": "הניקוד שלך הוא ",
       "gameOver": "המשחק נגמר",
       "gameOverMsg": "בהצלחה בפעם הבאה!",
+      "navigateAway": "לעזוב את המשחק?",
+      "navigateAwayMsg": "האם אתה באמת רוצה לעזוב, כל ההתקדמות עלולה ללכת לאיבוד",
       "newVersion": "גרסה חדשה זמינה."
     },
     "settings": {

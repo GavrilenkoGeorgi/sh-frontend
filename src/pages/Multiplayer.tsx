@@ -24,6 +24,9 @@ import { useTranslation } from 'react-i18next'
 import { useInviteDeepLink } from '../hooks/useInviteDeepLink'
 import { Button } from '../components/layout/Button/BaseButton'
 import Fallback from '../components/layout/Fallback'
+import NavigationWarningModal from '../components/layout/Modal/NavigationWarningModal'
+import { useNavigationWarning } from '../hooks/useNavigationWarning'
+import { UserTimestamp } from '../features/multiplayer/components/UserTimestamp'
 
 const Multiplayer: FC = () => {
   const { t } = useTranslation()
@@ -34,6 +37,9 @@ const Multiplayer: FC = () => {
   const gameEndResult = useSelector(selectGameEndResult)
   const debugForceBoard = useDebugForceMultiplayerBoard()
   const { data: invitableData } = useGetInvitableUsersQuery()
+  const blocker = useNavigationWarning(
+    activeGame !== null && gameEndResult === null
+  )
   useInviteDeepLink()
 
   const otherUsers = useMemo(
@@ -59,7 +65,12 @@ const Multiplayer: FC = () => {
   }
 
   if (activeGame || debugForceBoard) {
-    return <MultiplayerGameBoard forcePreview={debugForceBoard} />
+    return (
+      <>
+        <MultiplayerGameBoard forcePreview={debugForceBoard} />
+        <NavigationWarningModal blocker={blocker} />
+      </>
+    )
   }
 
   return (
@@ -88,7 +99,17 @@ const Multiplayer: FC = () => {
                 >
                   <CircleSvg />
                 </div>
-                {user.username}
+                <div>
+                  <div className={styles.userName}>
+                    {user.username}
+                    <br />
+                    <span className={styles.lastSeen}>
+                      {user.lastSeenAt && (
+                        <UserTimestamp createdAt={user.lastSeenAt} />
+                      )}
+                    </span>
+                  </div>
+                </div>
                 <div
                   style={{
                     marginLeft: 'auto'
