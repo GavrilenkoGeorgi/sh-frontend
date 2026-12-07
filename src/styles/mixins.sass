@@ -1,3 +1,5 @@
+@use 'variables'
+
 @mixin link
   color: var(--color-primary)
   text-decoration-color: var(--color-primary)
@@ -7,6 +9,19 @@
   &:hover
     color: var(--color-accent)
     text-decoration-color: var(--color-accent)
+
+// dead center in the navbar on small screens, where the nav links are in a drawer
+// on desktop the links take the space on the right, so it stays in the flow between logo and links
+@mixin navbarCenter
+  margin: 0
+  position: absolute
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  @media screen and (min-width: variables.$medium)
+    position: static
+    transform: none
+    margin: auto
 
 @mixin backdropFilterBlur
   background-color: var(--color-blur-surface)

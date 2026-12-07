@@ -15,6 +15,7 @@ import cs from 'classnames'
 import { Button } from '../../../components/layout/Button/BaseButton'
 import { getCombinationLabel } from '../../../utils/combinationLabels'
 import { Pill } from './Pill'
+import { CountUpScore } from './CountUpScore'
 import MultiplayerTrainingScoreCard, {
   getLatestCategory
 } from './MultiplayerTrainingScoreCard'
@@ -125,9 +126,11 @@ const MultiplayerScoreCard: FC<MultiplayerScoreCardProps> = ({
             }
             if (i === savedScores.length && effectivePreview !== undefined) {
               return (
-                <span key={i} className={styles.previewScore}>
-                  {effectivePreview}
-                </span>
+                <CountUpScore
+                  key={i}
+                  value={effectivePreview}
+                  className={styles.previewScore}
+                />
               )
             }
             return (
@@ -148,14 +151,20 @@ const MultiplayerScoreCard: FC<MultiplayerScoreCardProps> = ({
         <div role="cell" className={styles.categoryCell}>
           {Array.from({ length: MAX_SAVES_PER_COMBINATION }, (_, i) => {
             if (i < opponentSavedScores.length) {
-              return (
-                <span
-                  key={`${i}-filled`}
-                  className={cs(styles.filledScore, styles.receivedScore, {
-                    [styles.latestScore]:
-                      opponentLatest && i === opponentSavedScores.length - 1
-                  })}
-                >
+              const isLatestScore =
+                opponentLatest && i === opponentSavedScores.length - 1
+              const className = cs(styles.filledScore, styles.receivedScore, {
+                [styles.latestScore]: isLatestScore
+              })
+              // only the freshly received score counts up, older ones stay static when the panel opens
+              return isLatestScore ? (
+                <CountUpScore
+                  key={`${i}-filled-count`}
+                  value={opponentSavedScores[i]}
+                  className={className}
+                />
+              ) : (
+                <span key={`${i}-filled`} className={className}>
                   {opponentSavedScores[i]}
                 </span>
               )

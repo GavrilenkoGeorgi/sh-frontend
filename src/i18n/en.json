@@ -89,6 +89,8 @@
       "scoreMsg": "Your score is ",
       "gameOver": "Game over",
       "gameOverMsg": "Better luck next time!",
+      "navigateAway": "Leave the game?",
+      "navigateAwayMsg": "Do you really want to navigate away, all progress can be lost",
       "newVersion": "A new version is available."
     },
     "settings": {
