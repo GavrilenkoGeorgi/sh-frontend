@@ -7,10 +7,15 @@ import {
 import type { IncomingInvite } from '../types'
 import * as styles from './InviteInbox.module.sass'
 import { useTranslation } from 'react-i18next'
+import { useSelector } from 'react-redux'
+import { selectIsAuthenticated } from '../../../store/slices/authSlice'
 import { Button } from '../../../components/layout/Button/BaseButton'
 
 const InviteInbox: FC = () => {
-  const { data } = useGetIncomingInvitesQuery()
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const { data } = useGetIncomingInvitesQuery(undefined, {
+    skip: !isAuthenticated
+  })
   const { t } = useTranslation()
 
   if (!data || data.invites.length === 0) {

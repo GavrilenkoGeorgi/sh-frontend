@@ -5,7 +5,10 @@ import {
   selectOnlineUsers,
   selectSocketConnected
 } from '../store/slices/multiplayerSlice'
-import { selectCurrentUser } from '../store/slices/authSlice'
+import {
+  selectCurrentUser,
+  selectIsAuthenticated
+} from '../store/slices/authSlice'
 import { emitInviteSend } from '../features/multiplayer/socket/multiplayerSocket'
 import * as sharedStyles from './SharedStyles.module.sass'
 import * as inviteStyles from '../features/multiplayer/components/InviteInbox.module.sass'
@@ -36,7 +39,11 @@ const Multiplayer: FC = () => {
   const activeGame = useSelector(selectActiveGame)
   const gameEndResult = useSelector(selectGameEndResult)
   const debugForceBoard = useDebugForceMultiplayerBoard()
-  const { data: invitableData } = useGetInvitableUsersQuery()
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+  // skip once the session is gone, otherwise the reset api state refetches it
+  const { data: invitableData } = useGetInvitableUsersQuery(undefined, {
+    skip: !isAuthenticated
+  })
   const blocker = useNavigationWarning(
     activeGame !== null && gameEndResult === null
   )
