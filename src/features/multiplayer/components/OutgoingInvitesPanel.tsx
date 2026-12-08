@@ -3,9 +3,14 @@ import { useGetOutgoingInvitesQuery } from '../../../store/api/inviteApi'
 import type { OutgoingInvite } from '../types'
 import * as styles from './InviteInbox.module.sass'
 import { useTranslation } from 'react-i18next'
+import { useSelector } from 'react-redux'
+import { selectIsAuthenticated } from '../../../store/slices/authSlice'
 
 const OutgoingInvitesPanel: FC = () => {
-  const { data, isLoading } = useGetOutgoingInvitesQuery()
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const { data, isLoading } = useGetOutgoingInvitesQuery(undefined, {
+    skip: !isAuthenticated
+  })
   const { t } = useTranslation()
 
   if (isLoading || data?.invites.length === 0) {
