@@ -9,7 +9,10 @@ import {
   selectCurrentUser,
   selectIsAuthenticated
 } from '../store/slices/authSlice'
-import { emitInviteSend } from '../features/multiplayer/socket/multiplayerSocket'
+import {
+  emitForfeit,
+  emitInviteSend
+} from '../features/multiplayer/socket/multiplayerSocket'
 import * as sharedStyles from './SharedStyles.module.sass'
 import * as inviteStyles from '../features/multiplayer/components/InviteInbox.module.sass'
 import * as styles from './Multiplayer.module.sass'
@@ -75,7 +78,12 @@ const Multiplayer: FC = () => {
     return (
       <>
         <MultiplayerGameBoard forcePreview={debugForceBoard} />
-        <NavigationWarningModal blocker={blocker} />
+        <NavigationWarningModal
+          blocker={blocker}
+          onConfirm={() => {
+            if (activeGame) emitForfeit(activeGame.gameId)
+          }}
+        />
       </>
     )
   }

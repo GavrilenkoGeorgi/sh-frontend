@@ -55,7 +55,8 @@ export interface OutgoingInvite {
 
 export type MultiplayerGameStatus = 'active' | 'finished' | 'abandoned'
 
-export type GameEndReason = 'completed' | 'opponent_disconnected'
+export type GameEndReason =
+  'completed' | 'opponent_disconnected' | 'forfeit' | 'connection_lost'
 
 // score category keys are defined once in the shared types module
 export type ScoreCategory = SchoolCombinations | GameCombinations
@@ -75,7 +76,7 @@ export interface MultiplayerGameState {
   turnNumber: number
   players: Record<string, MultiplayerPlayerState>
   winnerId?: string | null
-  endedReason?: 'completed' | 'disconnect' | 'school-incomplete'
+  endedReason?: 'completed' | 'disconnect' | 'school-incomplete' | 'forfeit'
 }
 
 export interface MultiplayerScoreCard {
@@ -119,6 +120,12 @@ export interface GameStartedPayload {
 export interface GameStateUpdatedPayload {
   gameId: string
   gameState: MultiplayerGameState
+}
+
+export interface GameOpponentStatusPayload {
+  gameId: string
+  status: 'away' | 'returned'
+  graceEndsAt?: string
 }
 
 export interface GameEndedPayload {

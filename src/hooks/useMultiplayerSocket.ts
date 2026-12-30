@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { useDispatch, useSelector, useStore } from 'react-redux'
 import {
   connectMultiplayerSocket,
   disconnectMultiplayerSocket,
+  emitGameSync,
   multiplayerSocket
 } from '../features/multiplayer/socket/multiplayerSocket'
 import type {
   GameEndedPayload,
+  GameOpponentStatusPayload,
   GameStartedPayload,
   GameStateUpdatedPayload,
   InviteErrorPayload,
@@ -16,10 +18,13 @@ import type {
 } from '../features/multiplayer/types'
 import {
   resetMultiplayerState,
+  selectActiveGame,
+  selectGameEndResult,
   setActiveGame,
   setGameEnded,
   setMultiplayerError,
   setOnlineUsers,
+  setOpponentAway,
   setSocketConnected,
   setSocketDisconnected,
   updateGameState
@@ -28,7 +33,7 @@ import {
   selectAuthInitialized,
   selectIsAuthenticated
 } from '../store/slices/authSlice'
-import type { AppDispatch } from '../store'
+import type { AppDispatch, RootState } from '../store'
 import { userApi } from '../store/api/baseApi'
 import { USER_TAGS } from '../store/api/tags'
 import { setNotification } from '../store/slices/notificationSlice'
@@ -37,6 +42,8 @@ import i18n from '../i18n'
 
 export const useMultiplayerSocket = () => {
   const dispatch = useDispatch<AppDispatch>()
+  // the store reference is stable, so handlers can read the latest state without resubscribing
+  const store = useStore<RootState>()
   const authInitialized = useSelector(selectAuthInitialized)
   const isAuthenticated = useSelector(selectIsAuthenticated)
 
@@ -59,6 +66,13 @@ export const useMultiplayerSocket = () => {
       dispatch(setMultiplayerError(null))
       // refetch invites on reconnect
       invalidateInvites()
+
+      // resume the game after a reconnect, the server replies with the state or the final result
+      const state = store.getState()
+      const activeGame = selectActiveGame(state)
+      if (activeGame && selectGameEndResult(state) === null) {
+        emitGameSync(activeGame.gameId)
+      }
     }
 
     const handleDisconnect = () => {
@@ -118,6 +132,10 @@ export const useMultiplayerSocket = () => {
       dispatch(setGameEnded(payload))
     }
 
+    const handleOpponentStatus = (payload: GameOpponentStatusPayload) => {
+      dispatch(setOpponentAway(payload.status === 'away'))
+    }
+
     multiplayerSocket.on('connect', handleConnect)
     multiplayerSocket.on('disconnect', handleDisconnect)
     multiplayerSocket.on('connect_error', handleConnectError)
@@ -128,7 +146,20 @@ export const useMultiplayerSocket = () => {
     multiplayerSocket.on('game:started', handleGameStarted)
     multiplayerSocket.on('game:state-updated', handleGameStateUpdated)
     multiplayerSocket.on('game:ended', handleGameEnded)
+    multiplayerSocket.on('game:opponent-status', handleOpponentStatus)
     // multiplayerSocket.on('game:error', handleGameError)
+
+    // mobile browsers throttle reconnect timers while the app is hidden
+    const handleVisibilityChange = () => {
+      if (
+        document.visibilityState === 'visible' &&
+        isAuthenticated &&
+        !multiplayerSocket.connected
+      ) {
+        connectMultiplayerSocket()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     if (isAuthenticated) {
       connectMultiplayerSocket()
@@ -148,7 +179,9 @@ export const useMultiplayerSocket = () => {
       multiplayerSocket.off('game:started', handleGameStarted)
       multiplayerSocket.off('game:state-updated', handleGameStateUpdated)
       multiplayerSocket.off('game:ended', handleGameEnded)
+      multiplayerSocket.off('game:opponent-status', handleOpponentStatus)
       // multiplayerSocket.off('game:error', handleGameError)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
-  }, [authInitialized, dispatch, isAuthenticated])
+  }, [authInitialized, dispatch, isAuthenticated, store])
 }

@@ -6,10 +6,12 @@ import { Button } from '../Button/BaseButton'
 
 interface NavigationWarningModalProps {
   blocker: Blocker
+  onConfirm?: () => void
 }
 
 const NavigationWarningModal: FC<NavigationWarningModalProps> = ({
-  blocker
+  blocker,
+  onConfirm
 }) => {
   const { t } = useTranslation()
 
@@ -25,7 +27,10 @@ const NavigationWarningModal: FC<NavigationWarningModalProps> = ({
         <>
           <Button
             onPress={() => {
-              if (blocker.state === 'blocked') blocker.proceed()
+              if (blocker.state === 'blocked') {
+                onConfirm?.()
+                blocker.proceed()
+              }
             }}
           >
             {t('ui.buttonLabels.ok')}

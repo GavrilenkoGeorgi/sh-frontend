@@ -286,6 +286,20 @@ $staggerStep: calc(var(--duration-slow) / 12)
 .diceControlsContainer
   width: 100%
 
+// overlay banner under the navbar, so the board layout does not jump when it appears
+.opponentAway
+  position: fixed
+  top: var(--navbar-height)
+  left: 0
+  right: 0
+  z-index: 1
+  margin: 0
+  padding: .25rem $spaceSm
+  background-color: var(--color-primary-light)
+  color: var(--color-accent)
+  font-size: variables.$smallFontSize
+  text-align: center
+
 // scorecard interactive rows
 .previewScore
   color: var(--color-accent)

@@ -40,6 +40,17 @@ const MultiplayerGameEndModal: FC = () => {
   if (gameEndResult.reason === 'opponent_disconnected') {
     heading = t('ui.multiplayer.opponentDisconnected')
     message = `${opponentName} ${t('ui.multiplayer.opponentLeft')}`
+  } else if (gameEndResult.reason === 'connection_lost') {
+    heading = t('ui.multiplayer.connectionLost')
+    message = t('ui.multiplayer.connectionLostMessage')
+  } else if (gameEndResult.reason === 'forfeit') {
+    if (gameEndResult.winnerId === myId) {
+      heading = t('ui.multiplayer.opponentForfeited')
+      message = `${opponentName} ${t('ui.multiplayer.opponentLeft')}`
+    } else {
+      heading = t('ui.multiplayer.youForfeited')
+      message = t('ui.multiplayer.youForfeitedMessage')
+    }
   } else if (
     gameEndResult.winnerId === undefined ||
     gameEndResult.winnerId === null

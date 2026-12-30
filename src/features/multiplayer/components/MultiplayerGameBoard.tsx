@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { selectCurrentUser } from '../../../store/slices/authSlice'
 import {
   selectActiveGame,
-  selectOpponent
+  selectOpponent,
+  selectOpponentAway
 } from '../../../store/slices/multiplayerSlice'
 import { useMultiplayerTurn } from '../../../hooks/useMultiplayerTurn'
 import MultiplayerScoreCard from './MultiplayerScoreCard'
@@ -54,6 +55,7 @@ const MultiplayerGameBoard: FC<MultiplayerGameBoardProps> = ({
   const dispatch = useDispatch()
   const activeGame = useSelector(selectActiveGame)
   const opponent = useSelector(selectOpponent)
+  const opponentAway = useSelector(selectOpponentAway)
   const currentUser = useSelector(selectCurrentUser)
   const { t } = useTranslation()
 
@@ -133,6 +135,11 @@ const MultiplayerGameBoard: FC<MultiplayerGameBoardProps> = ({
 
   return (
     <section className={styles.gameBoard}>
+      {opponentAway && (
+        <p className={styles.opponentAway} role="status">
+          {t('ui.multiplayer.opponentAway')}
+        </p>
+      )}{' '}
       <MultiplayerScoreCard
         player={{ state: myState, name: `${currentUser?.name ?? 'You'}` }}
         opponent={{ state: opponentState, name: opponentToRender.username }}
