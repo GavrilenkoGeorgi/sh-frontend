@@ -15,6 +15,7 @@ interface MultiplayerState {
   lastError: string | null
   activeGame: MultiplayerGameState | null
   opponent: BasicUser | null
+  opponentAway: boolean
   gameEndResult: GameEndedPayload | null
 }
 
@@ -24,6 +25,7 @@ const initialState: MultiplayerState = {
   lastError: null,
   activeGame: null,
   opponent: null,
+  opponentAway: false,
   gameEndResult: null
 }
 
@@ -79,17 +81,23 @@ const multiplayerSlice = createSlice({
     updateGameState: (state, action: PayloadAction<MultiplayerGameState>) => {
       state.activeGame = normalizeGameState(action.payload)
     },
+    setOpponentAway: (state, action: PayloadAction<boolean>) => {
+      state.opponentAway = action.payload
+    },
     setGameEnded: (state, action: PayloadAction<GameEndedPayload>) => {
       state.gameEndResult = action.payload
+      state.opponentAway = false
     },
     clearGameEnd: (state) => {
       state.gameEndResult = null
       state.activeGame = null
       state.opponent = null
+      state.opponentAway = false
     },
     clearActiveGame: (state) => {
       state.activeGame = null
       state.opponent = null
+      state.opponentAway = false
     },
     resetMultiplayerState: () => initialState
   }
@@ -102,6 +110,7 @@ export const {
   setMultiplayerError,
   setActiveGame,
   updateGameState,
+  setOpponentAway,
   setGameEnded,
   clearGameEnd,
   clearActiveGame,
@@ -121,6 +130,8 @@ export const selectActiveGame = (state: { multiplayer: MultiplayerState }) =>
   state.multiplayer.activeGame
 export const selectOpponent = (state: { multiplayer: MultiplayerState }) =>
   state.multiplayer.opponent
+export const selectOpponentAway = (state: { multiplayer: MultiplayerState }) =>
+  state.multiplayer.opponentAway
 export const selectGameEndResult = (state: { multiplayer: MultiplayerState }) =>
   state.multiplayer.gameEndResult
 

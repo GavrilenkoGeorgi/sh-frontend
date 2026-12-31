@@ -60,3 +60,11 @@ export const emitSubmitTurn = (
 export const emitSchoolFailed = (gameId: string) => {
   multiplayerSocket.emit('game:school-failed', { gameId })
 }
+
+export const emitForfeit = (gameId: string) => {
+  multiplayerSocket.emit('game:forfeit', { gameId })
+}
+
+export const emitGameSync = (gameId: string) => {
+  multiplayerSocket.emit('game:sync', { gameId })
+}
