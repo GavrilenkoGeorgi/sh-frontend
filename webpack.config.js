@@ -77,6 +77,14 @@ module.exports = (_env, argv) => {
           from: './src/assets/icons/android-chrome-512x512.png',
           to: 'android-chrome-512x512.png'
         },
+        {
+          from: './src/assets/icons/maskable-icon-512x512.png',
+          to: 'maskable-icon-512x512.png'
+        },
+        {
+          from: './src/assets/icons/monochrome-icon-512x512.png',
+          to: 'monochrome-icon-512x512.png'
+        },
         { from: './src/public/img', to: 'img' },
         { from: './src/public/.well-known', to: '.well-known' }
       ]
