@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- full-bleed background, the dice stays inside the maskable safe zone -->
+  <rect width="512" height="512" fill="#ffffff" />
+  <rect
+    x="123.5"
+    y="123.5"
+    width="265"
+    height="265"
+    rx="16.5"
+    fill="#ffffff"
+    stroke="#7a0090"
+    stroke-width="15"
+  />
+  <g fill="#7a0090">
+    <circle cx="186" cy="186" r="25" />
+    <circle cx="186" cy="256" r="25" />
+    <circle cx="186" cy="326" r="25" />
+    <circle cx="326" cy="186" r="25" />
+    <circle cx="326" cy="256" r="25" />
+    <circle cx="326" cy="326" r="25" />
+  </g>
+</svg>
